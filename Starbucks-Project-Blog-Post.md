@@ -26,11 +26,13 @@ After clean the data, we can process the data for analysis now. The question I g
 
 To find the answers, I need to process the data into some format which can be analyzed. I designed 3 tables which can be used later. The detail calculation process can be found in Jupyter Notebook. Here I just highlight some point for each table. 
 #### 1. Calculate whether each person was effected by each offer (Multi Reaction).
-![](pictures/1. Calculate whether each person was effected by each offer (Multi Reaction).png)
+![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/1.%20Calculate%20whether%20each%20person%20was%20effected%20by%20each%20offer%20(Multi%20Reaction).png)
+
 
 ### 2. Calculate whether each person was effected by each offer (Summarized Reaction).
-![table 2](pictures/2. Calculate whether each person was effected by each offer (Summarized Reaction).png)
+![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/2.%20Calculate%20whether%20each%20person%20was%20effected%20by%20each%20offer%20(Summarized%20Reaction).png)
 
 ### 3. Transaction distribution for each person, how many transactions were effected by offer.
+![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/3.%20Transaction%20distribution%20for%20each%20person%2C%20how%20many%20transactions%20were%20effected%20by%20offer.png)
 
 ## Analyze Data:
