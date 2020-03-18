@@ -13,4 +13,24 @@ The data is contained in three files:
 
 More explanation about the data, please refer to the Jupyter Notebook.
 
-# 
+# A. Analysis part
+## Clean the Data:
+Before this part, I deal with the datasets to clean the data first for later analysis. The cleaning part contains:
+* Clean the data: deal with transcript.value - this is to convert json type data into columns based on the object names. So we can easily process data later. 
+* Refine portfolio and profile table for later use - this is mainly to categorize user profile into different categories which can represent demographic groups. 
+
+## Process Data:
+After clean the data, we can process the data for analysis now. The question I got in mind includes:
+* How did people response to the offer? 
+* Who is interested in which offer?
+* Whose behavior was effected by the offer? In another word, does offer can drive user transactions?
+...................
+
+To find the answers, I need to process the data into some format which can be analyzed. I designed 3 tables which can be used later. The detail calculation process can be found in Jupyter Notebook. Here I just highlight some point for each table. 
+### 1. Calculate whether each person was effected by each offer (Multi Reaction).
+
+### 2. Calculate whether each person was effected by each offer (Summarized Reaction).
+
+### 3. Transaction distribution for each person, how many transactions were effected by offer.
+
+## Analyze Data:
