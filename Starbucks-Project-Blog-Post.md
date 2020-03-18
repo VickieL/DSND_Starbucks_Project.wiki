@@ -27,12 +27,16 @@ After clean the data, we can process the data for analysis now. The question I g
 To find the answers, I need to process the data into some format which can be analyzed. I designed 3 tables which can be used later. The detail calculation process can be found in Jupyter Notebook. Here I just highlight some point for each table. 
 #### 1. Calculate whether each person was effected by each offer (Multi Reaction).
 ![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/1.%20Calculate%20whether%20each%20person%20was%20effected%20by%20each%20offer%20(Multi%20Reaction).png)
+Note:
+* each offer has a duration period, all behavior (view, use, order) happened outside the duration period, I consider not effected. 
+* as the data doesn't distinguish each offer session (if one user received and viewed the same offer_id many times, we don't exactly know which view is on which push). So here we just use duration period to calculate once a view is happened during the duration period after receive_time, we consider this view for that time push is valid. This logic apply to offer use and transaction as well. However, the better way to define the data is to add offer session_id to track the user behavior more exactly. 
+* once we have is_viewed (offer been viewed), is_used(offer been used), has_trans(has transaction during offer duration period), offer_type for each offer received, we can decide whether this offer push effect user by below logic:
+![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/is_effect_logic.png)
 
-
-### 2. Calculate whether each person was effected by each offer (Summarized Reaction).
+#### 2. Calculate whether each person was effected by each offer (Summarized Reaction).
 ![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/2.%20Calculate%20whether%20each%20person%20was%20effected%20by%20each%20offer%20(Summarized%20Reaction).png)
 
-### 3. Transaction distribution for each person, how many transactions were effected by offer.
+#### 3. Transaction distribution for each person, how many transactions were effected by offer.
 ![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/3.%20Transaction%20distribution%20for%20each%20person%2C%20how%20many%20transactions%20were%20effected%20by%20offer.png)
 
 ## Analyze Data:
