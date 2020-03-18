@@ -1,5 +1,3 @@
-Welcome to the DSND_Starbucks_Project wiki!
-
 # Project Goal
 Based on simulated data that mimics customer behavior on the Starbucks rewards mobile app, this project is going to analysis and determine which demographic groups respond best to which offer type. Also based on the data, we can determine which offer is best for a given customer. With that, we can save cost on offers which no need to push (save SMS fee for example), and better design the offers by understanding our customers. So the project mainly contains 2 parts:
 * **Analysis part:** analysis data to get some insights on which demographic groups respond best to which offer type.
@@ -27,9 +25,11 @@ After clean the data, we can process the data for analysis now. The question I g
 ...................
 
 To find the answers, I need to process the data into some format which can be analyzed. I designed 3 tables which can be used later. The detail calculation process can be found in Jupyter Notebook. Here I just highlight some point for each table. 
-### 1. Calculate whether each person was effected by each offer (Multi Reaction).
+#### 1. Calculate whether each person was effected by each offer (Multi Reaction).
+![](pictures/1. Calculate whether each person was effected by each offer (Multi Reaction).png)
 
 ### 2. Calculate whether each person was effected by each offer (Summarized Reaction).
+![table 2](pictures/2. Calculate whether each person was effected by each offer (Summarized Reaction).png)
 
 ### 3. Transaction distribution for each person, how many transactions were effected by offer.
 
