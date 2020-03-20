@@ -62,4 +62,21 @@ After processing the data, I did some analysis on the data using Excel (I'm quit
 * However, in the highest income group, "avg order amount(not effected)" even > "avg order amount(effected)", which means order amount doesn't effected by offer. This might because they already spend more money on each order, offers actually help them to save some money. This might let us think about, if we doesn't push offers to those highest income customer, will they reduce the order frequency? If not, we don't necessarily give them any offer...This could be another exam test in the real word. 
 * Also, no matter gender, age or income, customers who are missing those information are less effected by offer. This might due to customers who fill those information have more loyalty. 
 
-
+# B. Modeling part
+In the modeling part, I built 2 models, and finally use these 2 models to decide whether we push offer to a new customer, and which offer is best for him/her:
+## 1. Model 1: Use machine learning to predict whether a customer will be effected by an offer.
+In model 1, I use these steps to build the model:
+* 1.1 Preparing Data：based on previous processed table (offer_received),  adding customer and offer attributes data, to get records on each offer received by what customers and whether this offer effected this user at that time. (as Training and Testing data)\
+ * One-hot encode, dealing with NaN values using mode, Normalizing Numerical Features are used in this data preparing step. 
+* 1.2 Training the model by：
+ * 1.2.1 Naive Predictor Performance
+ * 1.2.2 Creating a Training and Predicting Pipeline
+ * 1.2.3 Initial Model Evaluation
+ * Choosing the Best Model from 1.2.3 result - Here I choose Logistic Regression because it looks better on time, accuracy score and F-score in overall.
+ * 1.2.4 Model Tuning using GridSearchCV - Optimized Model get a little bit better result. 
+ * I didn't use reduced feature model result from "1.2.6 Feature Selection" part, because in this case, we didn't have much feature at first, so no need to reduce them and sacrifice accuracy. 
+* Final model result is:
+Accuracy on testing data: 0.6559
+F-score on testing data: 0.6252
+The score numbers are not ideal, possibly because we don't have enough features or enough user behaviors to predict the result more accurately. So in the real word, we could 1) gather more features which might impact user decisions to add into this model; 2)collect more user behavior & interaction data. 
+## 2. Model 2: Build heuristics model that determine what offer we should send to customer.
