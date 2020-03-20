@@ -1,7 +1,7 @@
 # Project Goal
 Based on simulated data that mimics customer behavior on the Starbucks rewards mobile app, this project is going to analysis and determine which demographic groups respond best to which offer type. Also based on the data, we can determine which offer is best for a given customer. With that, we can save cost on offers which no need to push (save SMS fee for example), and better design the offers by understanding our customers. So the project mainly contains 2 parts:
-* **Analysis part:** analysis data to get some insights on which demographic groups respond best to which offer type.
-* **Model Part:** build model to determine which offer is best for a given customer.
+* **A. Analysis part:** analysis data to get some insights on which demographic groups respond best to which offer type.
+* **B. Modeling Part:** build model to determine which offer is best for a given customer.
 
 # Data Sets
 The data is contained in three files:
@@ -48,4 +48,8 @@ Note:
 * To decide whether a transaction is effected by offer, we need to consider both is_effect and in_valiperd(is in duration period) - both equals 1 can be considered effected. 
 * Once we get decision on each trans_id, we can summarize the transactions for each person (in user_summary data frame)
 
-## Analyze Data:
+## Data Exploring and Insights:
+After processing the data, I did some analysis on the data using Excel (I'm quite familiar with Excel, so I choose this tool to analyze data) and got some insights:
+* Overall, effected order amount is higher than no effected order amount, which means offer improves the order amount on each order. 
+* 女性比男性更多的受到offer的影响（受影响的消费单子占比更多）
+* 男性总体交易单数更多(样本量大），但是总金额差别不大，单笔交易金额比女性低
