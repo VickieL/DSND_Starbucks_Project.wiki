@@ -82,5 +82,11 @@ The score numbers are not ideal, possibly because we don't have enough features 
 ## 2. Model 2: Build heuristics model that determine what offer we should send to customer.
 In Model 2, the steps are simple:
 * 3.1 Create a table to summarize how each user group (base on their demographics) response to each offer.
+![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/model2_table.png)
 * 3.2 Select an offer which can be recommend to sent to customer (only 1 offer will be selected finally)\
 Some notice in this step:
+ * I define 'effect_rate' = 'is_effect' / 'is_receive' (within all received offers, how many % was effected)
+ * I define 'effect_score' = 'effect_rate' * 'is_receive'. (consider different offer might have same 'effect_rate', the more times we sent this offer, the more rate% number could be trusted. 
+ * 'effect_rate' should be bigger than 50%, then that offer could be selected. (if < 50%, I consider this as low effected, shouldn't be selected. Of course, we can edit the threshold if needed)
+ * select the offer which has max 'effect_score'. If 2 offers both have max 'effect_score', choose the first one.
+
