@@ -50,6 +50,16 @@ Note:
 
 ## Data Exploring and Insights:
 After processing the data, I did some analysis on the data using Excel (I'm quite familiar with Excel, so I choose this tool to analyze data) and got some insights:
-* Overall, effected order amount is higher than no effected order amount, which means offer improves the order amount on each order. 
-* 女性比男性更多的受到offer的影响（受影响的消费单子占比更多）
-* 男性总体交易单数更多(样本量大），但是总金额差别不大，单笔交易金额比女性低
+* Overall, effected order amount is higher than no effected order amount, which means offer improves the amount per each order. 
+![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/analysis_gender.png)
+* Females are more effected by the offer, because their effect order % (effected trans#/total trans#) is higher than males. 
+* Males spend less money per person, but they have nearly the same trans# per person, which means males spend less money on each trans.
+![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/analysis_age.png)
+* Older customers spend more money per person. Customers under 40 year old are less effected by offer, more older customers get more effected. 
+![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/analysis_income.png)
+* More income customer has, more easily they were effected by offer.
+* Higher income customers have higher "amount per person", less "avg order count". They spend more money on each trans. 
+* However, in the highest income group, "avg order amount(not effected)" even > "avg order amount(effected)", which means order amount doesn't effected by offer. This might because they already spend more money on each order, offers actually help them to save some money. This might let us think about, if we doesn't push offers to those highest income customer, will they reduce the order frequency? If not, we don't necessarily give them any offer...This could be another exam test in the real word. 
+* Also, no matter gender, age or income, customers who are missing those information are less effected by offer. This might due to customers who fill those information have more loyalty. 
+
+
