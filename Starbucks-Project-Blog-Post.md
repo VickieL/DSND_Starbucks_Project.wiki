@@ -90,3 +90,7 @@ Some notice in this step:
  * 'effect_rate' should be bigger than 50%, then that offer could be selected. (if < 50%, I consider this as low effected, shouldn't be selected. Of course, we can edit the threshold if needed)
  * select the offer which has max 'effect_score'. If 2 offers both have max 'effect_score', choose the first one.
 
+## Using the models:
+Combine the result from Model 1 and Model 2, final decide whether we should send offer to the customer, and what offer should be sent.
+If there is a new customer with demographics information, the process is this:
+![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/model_process.png)
