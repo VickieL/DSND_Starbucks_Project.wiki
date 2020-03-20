@@ -80,3 +80,7 @@ Accuracy on testing data: 0.6559
 F-score on testing data: 0.6252
 The score numbers are not ideal, possibly because we don't have enough features or enough user behaviors to predict the result more accurately. So in the real word, we could 1) gather more features which might impact user decisions to add into this model; 2)collect more user behavior & interaction data. 
 ## 2. Model 2: Build heuristics model that determine what offer we should send to customer.
+In Model 2, the steps are simple:
+* 3.1 Create a table to summarize how each user group (base on their demographics) response to each offer.
+* 3.2 Select an offer which can be recommend to sent to customer (only 1 offer will be selected finally)\
+Some notice in this step:
