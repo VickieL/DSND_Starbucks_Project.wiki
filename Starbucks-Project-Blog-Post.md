@@ -94,3 +94,9 @@ Some notice in this step:
 Combine the result from Model 1 and Model 2, final decide whether we should send offer to the customer, and what offer should be sent.
 If there is a new customer with demographics information, the process is this:
 ![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/model_process.png)
+
+# Summary and Thoughts:
+* The data sets are still very limited, we can explore more data to improve the Model1 result.
+* During data exploring, I found offers might be sent to users based on their joined date, this could be one reason why member_days become an important feature. However, this might misleading the model result. We might need to collect more interaction data no matter their joined date. 
+* In real word, we can turning different strategy and threshold in the modeling process part based on the push result. We can also build A/B Testing exam for different strategies. 
+* Overall, this project can be improved a lot in real word based on different situations.  
