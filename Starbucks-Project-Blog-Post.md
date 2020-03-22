@@ -110,6 +110,8 @@ Because normalization ensures that each feature is treated equally when applying
 
 In this section, I will investigate four different algorithms, and determine which is best at modeling the data. Three of these algorithms will be supervised learners, and the fourth algorithm is a naive predictor.
 
+Before investigating algorithms, I need to **define Metrics **for evaluating model performance. As I learned before, we usually use **accuracy** as a metric for evaluating a particular model's performance. Additionally, identifying someone that does not be effected by offer as someone who does would be detrimental to Starbucks, since they are looking to find customers who are easily effected by offer (no need to sent offer to those who are not interested). Therefore, a model's ability to precisely predict customers who will be effected by offer is more important than the model's ability to recall those customers. We can use **F-beta score** as a metric that considers both precision and recall.
+
 #### 1.2.1 Naive Predictor
 If we chose a model that always predicted a record as "effected", what would that model's accuracy and F-score be on this dataset? I use the method below and assign the results to 'accuracy' and 'fscore' to be used later.
 ```
@@ -172,16 +174,15 @@ parameters = {'class_weight': [None,'balanced',{0:0.2,1:0.8},{0:0.45,1:0.55},{0:
 * Make predictions using the Unoptimized and Optimized model
 ![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/unoptimized_optimized_model.png)
 
-From the result we can see, the optimized model result has a little bit improvement. Even though, the score is not that idea, but it's higher than the benchmark model (Naive Predictor Result we calculated before). So I will continue use this model (best_clf) in later prediction. 
+From the result we can see, the optimized model result has a little bit improvement. Even though, the score is not that ideal, possibly because we don't have enough features or enough user behaviors to predict the result more accurately. So in the real word, we could 1) gather more features which might impact user decisions to add into this model; 2)collect more user behavior & interaction data. 
+
+However, this result higher than the benchmark model (Naive Predictor Result we calculated before). So I will continue use this model (best_clf) in later prediction. 
+
+The score numbers are not ideal, 
 
 ------ till now, Model 1 building has been finished ----
 
- * 1.2.4 Model Tuning using GridSearchCV - Optimized Model get a little bit better result. 
- * I didn't use reduced feature model result from "1.2.6 Feature Selection" part, because in this case, we didn't have much feature at first, so no need to reduce them and sacrifice accuracy. 
-* Final model result is:
-Accuracy on testing data: 0.6559
-F-score on testing data: 0.6252
-The score numbers are not ideal, possibly because we don't have enough features or enough user behaviors to predict the result more accurately. So in the real word, we could 1) gather more features which might impact user decisions to add into this model; 2)collect more user behavior & interaction data. 
+
 ## 2. Model 2: Build heuristics model that determine what offer we should send to customer.
 In Model 2, the steps are simple:
 * 3.1 Create a table to summarize how each user group (base on their demographics) response to each offer.
@@ -198,7 +199,12 @@ Combine the result from Model 1 and Model 2, final decide whether we should send
 If there is a new customer with demographics information, the process is this:
 ![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/model_process.png)
 
-# Summary and Thoughts:
+# Conclusion:
+### Project Summary:
+* During the project, I use 2 different ways (model) for predict whether a customer will be effected by which offer. The final decision will be made by using the combination of these 2 models.
+* One difficult I find from the project is when I first only use Model 1, I cannot decide a single offer for a specific customers, because the Model 1 result could predict this customers will be effected by multiple offer. So I cannot identify which one is better. 
+
+### Improvement thoughts in future:
 * The data sets are still very limited, we can explore more data to improve the Model1 result.
 * During data exploring, I found offers might be sent to users based on their joined date, this could be one reason why member_days become an important feature. However, this might misleading the model result. We might need to collect more interaction data no matter their joined date. 
 * In real word, we can turning different strategy and threshold in the modeling process part based on the push result. We can also build A/B Testing exam for different strategies. 
