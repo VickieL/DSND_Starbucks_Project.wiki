@@ -71,9 +71,52 @@ Before data can be used as input for machine learning algorithms, it often must 
 
 Based on previous processed table (offer_received),  adding customer and offer attributes data, to get records on each offer received by what customers and whether this offer effected this user at that time. (as features and target data)
 
-during the preparing stage, I used below steps:
- * One-hot encode, dealing with NaN values using mode, Normalizing Numerical Features are used in this data preparing step. 
-### 1.2 Training the model by：
+During the preparing stage, I used below steps:
+* **Investigating the dataset to see how many records fit into either group (effected, Not_effected).**
+
+I got this result: Percentage of effected records: 45.39376220879164%
+Seems the data distribution is ok, individuals in effected group and not_effected group are balance. 
+
+* Split the data into **features and target label**.
+   * Feature data: 'age','gender','income','membr_days','duration','difficulty','reward','offer_type'
+   * Target data: 'is_effect'
+
+* **One-hot encode** 'gender' and 'offer_type' using pandas.get_dummies().
+
+'gender' and 'offer_type' features are object type (non-numeric), but learning algorithms expect input to be numeric, which requires that non-numeric features be converted to numeric. I use pandas.get_dummies() to perform one-hot encoding on the 'gender' and 'offer_type' data.
+
+* **Deal with NaN values.**
+
+Check the data set to see if there are NaN values:
+```
+features_onehot.isnull().sum(axis=0)
+effect_raw.isnull().sum(axis=0)
+```
+Then I find the 'income' feature has some NaN values. So I use mode value to replace all NaN values. 
+```
+values = {'income': income_mode}
+features_no_na = features_onehot.fillna(value=values)
+```
+
+ * **Normalizing Numerical Features**
+
+Because normalization ensures that each feature is treated equally when applying supervised learners. I use sklearn.preprocessing.MinMaxScaler to normalize the numerical features ('age', 'membr_days', 'income', 'duration', 'difficulty','reward') between 0 and 1.  Note that once scaling is applied, observing the data in its raw form will no longer have the same original meaning.
+
+* **Split the data into training and testing sets**:
+   * Training set has 61021 samples.
+   * Testing set has 15256 samples.
+
+### 1.2 Building and Evaluating Model Performance：
+#### Naive Predictor Performance
+If we chose a model that always predicted a record as "effected", what would that model's accuracy and F-score be on this dataset? I use the method below and assign the results to 'accuracy' and 'fscore' to be used later.
+
+$$ F_{\beta} = (1 + \beta^2) \cdot \frac{precision \cdot recall}{\left( \beta^2 \cdot precision \right) + recall} $$
+
+* Calculate F-score using the formula above for beta = 0.5 and correct values for precision and recall.
+* Naive Predictor: [Accuracy score: 0.4539, F-score: 0.5096]
+
+**NOTE** This naive predictor will be used as benchmark model.
+
  * 1.2.1 Naive Predictor Performance
  * 1.2.2 Creating a Training and Predicting Pipeline
  * 1.2.3 Initial Model Evaluation
