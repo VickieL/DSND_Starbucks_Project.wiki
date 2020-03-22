@@ -66,9 +66,14 @@ After processing the data, I did some analysis on the data using Excel (I'm quit
 In the modeling part, I built 2 models, and finally use these 2 models to decide whether we push offer to a new customer, and which offer is best for him/her:
 ## 1. Model 1: Use machine learning to predict whether a customer will be effected by an offer.
 In model 1, I use these steps to build the model:
-* 1.1 Preparing Data：based on previous processed table (offer_received),  adding customer and offer attributes data, to get records on each offer received by what customers and whether this offer effected this user at that time. (as Training and Testing data)\
+### 1.1 Preparing Data：
+Before data can be used as input for machine learning algorithms, it often must be cleaned, formatted, and restructured — this is typically known as preprocessing. There might be some qualities about certain features that must be adjusted. This preprocessing can help tremendously with the outcome and predictive power of nearly all learning algorithms.
+
+Based on previous processed table (offer_received),  adding customer and offer attributes data, to get records on each offer received by what customers and whether this offer effected this user at that time. (as features and target data)
+
+during the preparing stage, I used below steps:
  * One-hot encode, dealing with NaN values using mode, Normalizing Numerical Features are used in this data preparing step. 
-* 1.2 Training the model by：
+### 1.2 Training the model by：
  * 1.2.1 Naive Predictor Performance
  * 1.2.2 Creating a Training and Predicting Pipeline
  * 1.2.3 Initial Model Evaluation
