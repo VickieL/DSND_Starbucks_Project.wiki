@@ -131,14 +131,20 @@ Naive Predictor Result: [Accuracy score: 0.4539, F-score: 0.5096]
 
 #### Supervised Learning Models
 
-I choose below 3 algorithms to perform the model and see which is the best:
-
-* **Support Vector Machines (SVM)**
-* **Gaussian Naive Bayes (GaussianNB)**
-* **Logistic Regression**
+I choose below 3 algorithms to perform the model and see which is the best. These 3 can all be used to classify and predict data in categories. 
+   * Support Vector Machines (SVM)
+   * Gaussian Naive Bayes (GaussianNB)
+   * Logistic Regression
 
 After choosing models, we need to **Creating a Training and Predicting Pipeline** to train the data using input algorithm (as an input parameter) and predict data to see the model result. We can do this one by one, but building a pipeline will save much code and make the steps more clearly.
 This step code can be seen in the section "# 1.2.2 Creating a Training and Predicting Pipeline" in jupyter notebook.
+
+Then I will use the Pipeline to evaluation different model's performance. As I learned from previous lessons, I implement the model evaluation as following:
+    - Import the three supervised learning models I've chosen above.
+    - Initialize the three models and store them in 'clf_A', 'clf_B', and 'clf_C'. Use a common 'random_state' in the algorithms to make sure the results to be reproducible.
+    - Use the default settings for each model — I will tune one specific model later.
+    - Calculate the number of records equal to 1%, 10%, and 100% of the training data. Store those values in 'samples_1', 'samples_10', and 'samples_100' respectively. This will help me find out how the performance will be based on different size of training data.
+
 
 
  * 1.2.3 Initial Model Evaluation
