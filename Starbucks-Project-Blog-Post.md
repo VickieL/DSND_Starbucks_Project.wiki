@@ -61,7 +61,7 @@ After processing the data, I did some analysis on the data using Excel (I'm quit
 * Higher income customers have higher "amount per person", less "avg order count". They spend more money on each trans. 
 * However, in the highest income group, "avg order amount(not effected)" even > "avg order amount(effected)", which means order amount doesn't effected by offer. This might because they already spend more money on each order, offers actually help them to save some money. This might let us think about, if we doesn't push offers to those highest income customer, will they reduce the order frequency? If not, we don't necessarily give them any offer...This could be another exam test in the real word. 
 * Also, no matter gender, age or income, customers who are missing those information are less effected by offer. This might due to customers who fill those information have more loyalty. 
-
+----
 # B. Modeling part
 In the modeling part, I built 2 models, and finally use these 2 models to decide whether we push offer to a new customer, and which offer is best for him/her:
 ## 1. Model 1: Use machine learning to predict whether a customer will be effected by an offer.
@@ -107,18 +107,40 @@ Because normalization ensures that each feature is treated equally when applying
    * Testing set has 15256 samples.
 
 ### 1.2 Building and Evaluating Model Performance：
-#### Naive Predictor Performance
+
+In this section, I will investigate four different algorithms, and determine which is best at modeling the data. Three of these algorithms will be supervised learners, and the fourth algorithm is a naive predictor.
+
+#### Naive Predictor
 If we chose a model that always predicted a record as "effected", what would that model's accuracy and F-score be on this dataset? I use the method below and assign the results to 'accuracy' and 'fscore' to be used later.
+```
+TP = np.sum(effect_raw)
+FP = effect_raw.count() - TP
+TN = 0
+FN = 0
+accuracy = (TP+TN)/effect_raw.count()
+recall = TP/(TP+FN)
+precision = TP/(TP+FP)
 
-$$ F_{\beta} = (1 + \beta^2) \cdot \frac{precision \cdot recall}{\left( \beta^2 \cdot precision \right) + recall} $$
+# Calculate F-score using the formula above for beta = 0.5 and correct values for precision and recall.
+beta = 0.5
+fscore = (1+beta*beta)*(precision*recall)/(beta*beta*precision + recall)
+```
+Naive Predictor Result: [Accuracy score: 0.4539, F-score: 0.5096]
 
-* Calculate F-score using the formula above for beta = 0.5 and correct values for precision and recall.
-* Naive Predictor: [Accuracy score: 0.4539, F-score: 0.5096]
+**NOTE** This naive predictor will be used **as benchmark model**.
 
-**NOTE** This naive predictor will be used as benchmark model.
+#### Supervised Learning Models
 
- * 1.2.1 Naive Predictor Performance
- * 1.2.2 Creating a Training and Predicting Pipeline
+I choose below 3 algorithms to perform the model and see which is the best:
+
+* **Support Vector Machines (SVM)**
+* **Gaussian Naive Bayes (GaussianNB)**
+* **Logistic Regression**
+
+After choosing models, we need to **Creating a Training and Predicting Pipeline** to train the data using input algorithm (as an input parameter) and predict data to see the model result. We can do this one by one, but building a pipeline will save much code and make the steps more clearly.
+This step code can be seen in the section "# 1.2.2 Creating a Training and Predicting Pipeline" in jupyter notebook.
+
+
  * 1.2.3 Initial Model Evaluation
  * Choosing the Best Model from 1.2.3 result - Here I choose Logistic Regression because it looks better on time, accuracy score and F-score in overall.
  * 1.2.4 Model Tuning using GridSearchCV - Optimized Model get a little bit better result. 
