@@ -110,7 +110,7 @@ Because normalization ensures that each feature is treated equally when applying
 
 In this section, I will investigate four different algorithms, and determine which is best at modeling the data. Three of these algorithms will be supervised learners, and the fourth algorithm is a naive predictor.
 
-#### Naive Predictor
+#### 1.2.1 Naive Predictor
 If we chose a model that always predicted a record as "effected", what would that model's accuracy and F-score be on this dataset? I use the method below and assign the results to 'accuracy' and 'fscore' to be used later.
 ```
 TP = np.sum(effect_raw)
@@ -129,7 +129,7 @@ Naive Predictor Result: [Accuracy score: 0.4539, F-score: 0.5096]
 
 **NOTE** This naive predictor will be used **as benchmark model**.
 
-#### Supervised Learning Models
+#### 1.2.2 Supervised Learning Models
 
 I choose below 3 algorithms to perform the model and see which is the best. These 3 can all be used to classify and predict data in categories. 
    * Support Vector Machines (SVM)
@@ -140,15 +140,42 @@ After choosing models, we need to **Creating a Training and Predicting Pipeline*
 This step code can be seen in the section "# 1.2.2 Creating a Training and Predicting Pipeline" in jupyter notebook.
 
 Then I will use the Pipeline to evaluation different model's performance. As I learned from previous lessons, I implement the model evaluation as following:
-    - Import the three supervised learning models I've chosen above.
-    - Initialize the three models and store them in 'clf_A', 'clf_B', and 'clf_C'. Use a common 'random_state' in the algorithms to make sure the results to be reproducible.
-    - Use the default settings for each model — I will tune one specific model later.
-    - Calculate the number of records equal to 1%, 10%, and 100% of the training data. Store those values in 'samples_1', 'samples_10', and 'samples_100' respectively. This will help me find out how the performance will be based on different size of training data.
+   * Import the three supervised learning models I've chosen above.
+   * Initialize the three models and store them in 'clf_A', 'clf_B', and 'clf_C'. Use a common 'random_state' in the algorithms to make sure the results to be reproducible.
+   * Use the default settings for each model — I will tune one specific model later.
+   * Calculate the number of records equal to 1%, 10%, and 100% of the training data. Store those values in 'samples_1', 'samples_10', and 'samples_100' respectively. This will help me find out how the performance will be based on different size of training data.
 
+I got this result:
+![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/Performance_Metrics_for_3_models.png)
 
+Choosing the Best Model algorithm from the result:
+* LinearSVC has the highest F Score on the training subset, but almost the same score as Logistic Regression in testing set. Logistic Regression's accuracy is higher when 1% or 10% of the testing data is used.
+* GaussianNB is the fastest in training, but slowest in prediction. LinearSVC cost most time when training, but fewest time when prediction. Logistic Regression perform best on time when using 100% of model predicting. 
+* From the result, looks like GaussianNB is not suitable for the data - cost too much time during training but the worst accuracy and F-score. 
+* LinearSVC and LogisticRegression's accuracy and F-score result is pretty much similar, but consider the training time (LinearSVC is much longer than Logistic Regression), Logistic Regression looks better overall.
 
- * 1.2.3 Initial Model Evaluation
- * Choosing the Best Model from 1.2.3 result - Here I choose Logistic Regression because it looks better on time, accuracy score and F-score in overall.
+**So I choose Logistic Regression.**
+
+After chosen the model algorithms, I will fine tune the chosen model by trying different parameters. Here I use grid search (GridSearchCV) to do that. The implementation steps are:
+* Import sklearn.model_selection.GridSearchCV and sklearn.metrics.make_scorer.
+* Initialize the classifier I've chosen (Logistic Regression) as before and store it in clf.
+* Create a dictionary of parameters I wish to tune for the chosen model.
+```
+parameters = {'class_weight': [None,'balanced',{0:0.2,1:0.8},{0:0.45,1:0.55},{0:0.48,1:0.52},{0:0.5,1:0.5},{0:0.52,1:0.48},{0:0.55,1:0.45},{0:0.58,1:0.42},{0:0.6,1:0.4}], 
+              'solver': ['liblinear', 'newton-cg', 'lbfgs', 'saga'],
+             'max_iter':[200, 500]}
+```
+* Make an fbeta_score scoring object using make_scorer(fbeta_score, beta=0.5)
+* Perform grid search on the classifier clf using the 'scorer', and store it in grid_obj.
+* Fit the grid search object to the training data (X_train, y_train), and store it in grid_fit.
+* Get the best estimator for the Optimized model and store it in best_clf.
+* Make predictions using the Unoptimized and Optimized model
+![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/unoptimized_optimized_model.png)
+
+From the result we can see, the optimized model result has a little bit improvement. Even though, the score is not that idea, but it's higher than the benchmark model (Naive Predictor Result we calculated before). So I will continue use this model (best_clf) in later prediction. 
+
+------ till now, Model 1 building has been finished ----
+
  * 1.2.4 Model Tuning using GridSearchCV - Optimized Model get a little bit better result. 
  * I didn't use reduced feature model result from "1.2.6 Feature Selection" part, because in this case, we didn't have much feature at first, so no need to reduce them and sacrifice accuracy. 
 * Final model result is:
