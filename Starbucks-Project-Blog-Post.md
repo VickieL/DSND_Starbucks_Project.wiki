@@ -147,10 +147,10 @@ Then I will use the Pipeline to evaluation different model's performance. As I l
    * Use the default settings for each model — I will tune one specific model later.
    * Calculate the number of records equal to 1%, 10%, and 100% of the training data. Store those values in 'samples_1', 'samples_10', and 'samples_100' respectively. This will help me find out how the performance will be based on different size of training data.
 
-I got this result:
+I got this result (this visualization method is learned from previous courses):
 ![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/Performance_Metrics_for_3_models.png)
 
-Choosing the Best Model algorithm from the result:
+Then I need to choose the Best Model algorithm from the result:
 * LinearSVC has the highest F Score on the training subset, but almost the same score as Logistic Regression in testing set. Logistic Regression's accuracy is higher when 1% or 10% of the testing data is used.
 * GaussianNB is the fastest in training, but slowest in prediction. LinearSVC cost most time when training, but fewest time when prediction. Logistic Regression perform best on time when using 100% of model predicting. 
 * From the result, looks like GaussianNB is not suitable for the data - cost too much time during training but the worst accuracy and F-score. 
@@ -178,8 +178,6 @@ From the result we can see, the optimized model result has a little bit improvem
 
 However, this result higher than the benchmark model (Naive Predictor Result we calculated before). So I will continue use this model (best_clf) in later prediction. 
 
-The score numbers are not ideal, 
-
 ------ till now, Model 1 building has been finished ----
 
 
@@ -194,15 +192,18 @@ Some notice in this step:
  * 'effect_rate' should be bigger than 50%, then that offer could be selected. (if < 50%, I consider this as low effected, shouldn't be selected. Of course, we can edit the threshold if needed)
  * select the offer which has max 'effect_score'. If 2 offers both have max 'effect_score', choose the first one.
 
+------ Model 2 building has been finished ----
+
 ## Using the models:
-Combine the result from Model 1 and Model 2, final decide whether we should send offer to the customer, and what offer should be sent.
+Here I design a process to combine the result from Model 1 and Model 2, and finally decide whether we should send offer to the customer, and what offer should be sent.
 If there is a new customer with demographics information, the process is this:
 ![](https://github.com/VickieL/DSND_Starbucks_Project/blob/master/pictures/model_process.png)
 
 # Conclusion:
 ### Project Summary:
 * During the project, I use 2 different ways (model) for predict whether a customer will be effected by which offer. The final decision will be made by using the combination of these 2 models.
-* One difficult I find from the project is when I first only use Model 1, I cannot decide a single offer for a specific customers, because the Model 1 result could predict this customers will be effected by multiple offer. So I cannot identify which one is better. 
+* One difficult I find from the project is when I first only use Model 1, I cannot decide a single offer for a specific customers, because the Model 1 result could predict this customers will be effected by multiple offer. So I cannot identify which one is better. Use combination of multiple model result to get final decision could be a better way to deal with problems. This method is also useful in real world projects. 
+* Another interesting thing during this project is how to define customers are effected. This is critical to the result. I spend some time to figure out different situations, I draw some charts/tables in my draft paper, and summarize the situations into a table, then to code. Sometimes drawing some charts can help me get my ideas into shape. 
 
 ### Improvement thoughts in future:
 * The data sets are still very limited, we can explore more data to improve the Model1 result.
