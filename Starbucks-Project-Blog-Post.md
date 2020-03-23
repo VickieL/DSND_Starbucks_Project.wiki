@@ -206,6 +206,7 @@ If there is a new customer with demographics information, the process is this:
 * Another interesting thing during this project is how to define customers are effected. This is critical to the result. I spend some time to figure out different situations, I draw some charts/tables in my draft paper, and summarize the situations into a table, then to code. Sometimes drawing some charts can help me get my ideas into shape. 
 
 ### Improvement thoughts in future:
+* In the transcript log, there is no session id to identify each offer sent and the activities happen after each session. I can only identify view/use action based on duration time, but this is not precise. A better way is label each offer with different activities, such as use "offer_code" as an unique code for each offer which sent to customers, and if customer viewed that offer, the view activity will be tagged on this "offer_code", so does the use and transaction activities. This will be more precise when collecting data.
 * The data sets are still very limited, we can explore more data to improve the Model1 result.
 * During data exploring, I found offers might be sent to users based on their joined date, this could be one reason why member_days become an important feature. However, this might misleading the model result. We might need to collect more interaction data no matter their joined date. 
 * In real word, we can turning different strategy and threshold in the modeling process part based on the push result. We can also build A/B Testing exam for different strategies. 
